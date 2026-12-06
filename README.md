@@ -25,7 +25,7 @@
 
 | 周 | 项目 | 核心技术点 | 闭环交付物（全部完成才打勾） | 公众号文章 | 主投岗位 |
 |---|---|---|---|---|---|
-| W1 | Mini-Agent 内核 | LLM API、消息协议、Function Calling、ReAct 循环、流式输出 | [x] agent.py 手写 ReAct 循环 [x] 单元测试 [x] CLI 跑通 3 步工具链 [ ] `v0.1` tag | 《为什么我不用框架，从零写了个 ReAct Agent》 | 开发 |
+| W1 | Mini-Agent 内核 | LLM API、消息协议、Function Calling、ReAct 循环、流式输出 | [x] agent.py 手写 ReAct 循环 [x] 单元测试 [x] CLI 跑通 3 步工具链 [x] `w1-v0.1` tag | 《为什么我不用框架，从零写了个 ReAct Agent》 | 开发 |
 | W2 | RAG 知识库 | 解析、Chunking、Embedding、混合检索、Rerank、引用溯源 | [ ] 可问答知识库 [ ] 检索对比报告 | 《RAG 全链路：从切片到重排》 | 开发 / FDE |
 | W3 | 工具与 MCP | MCP Server/Client、stdio/SSE、三级权限门、沙箱 | [ ] 自研 MCP Server [ ] 权限门实现 | 《确定性判定用代码，生成式输出用 LLM》 | 开发 / FDE |
 | W4 | 测试用例生成 Agent | 编排框架、Workflows、上下文工程、Skills、结构化输出 | [ ] 应用上线 [ ] 3 分钟 demo | 《把四年测试经验塞进一个 Agent》 | 开发 / FDE |
@@ -38,7 +38,7 @@
 
 | 周 | 完成日期 | 状态 | 交付物链接 / tag | 文章链接 | 本周最大踩坑 | 下周调整 |
 |---|---|---|---|---|---|---|
-| W1 | 2026-12-06 | 代码全部完成（循环+单测+真实 API+CLI） | 待打 v0.1 | 待写 | 待补充 | 打 v0.1 tag + 写第一篇文章 |
+| W1 | 2026-12-06 | 代码全部完成（循环+单测+真实 API+CLI），已初始化 git 并打 `w1-v0.1`（本地，未推送） | tag: w1-v0.1（本地） | 待写 | mock 假对象层级写错导致真实 API 报 AttributeError；verbose 分支未被测试覆盖 | 配置远程并推送 w1-v0.1 + 写第一篇文章 |
 | W2 | | 未开始 | | | | |
 | W3 | | 未开始 | | | | |
 | W4 | | 未开始 | | | | |
