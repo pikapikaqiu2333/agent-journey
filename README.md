@@ -1,80 +1,60 @@
-# W1 · Mini-Agent 内核
+# Agent 实战 8 周计划（跟踪总表）
 
-> 目标：不用任何 Agent 框架，从零实现一个能跑通多步工具调用的 ReAct 内核。
-> 周期：2026-12-03（周四）～ 12-09（周三）｜主投岗位：Agent 开发
+> 启动日期：2026-12-03（周四）｜目标：2027-01-27（第 8 周周日）
+> 定位：Agent 开发 / Agent 评测 / FDE 三岗共用一套项目证据
+> 核心理念：输出是最好的输入 —— 每周 = 1 个可运行项目 + 1 篇公众号文章
 
-## 本周要真正搞懂的 5 件事
+## 使用说明
 
-1. **消息协议**：system / user / assistant / tool 四种角色怎么拼成上下文，为什么工具结果必须以 `role="tool"` 回填。
-2. **Function Calling**：工具描述本质是 JSON Schema，模型输出的是结构化的 `tool_calls`，不是自然语言。
-3. **ReAct 循环**：`LLM 思考 → 产出 tool_call → 执行工具 → 回填结果 → 再思考`，直到模型给出最终答案。
-4. **流式输出**：`stream=True` 下增量 token 怎么处理、工具调用怎么在流里拼装。
-5. **失败处理**：未知工具、参数错误、超时、循环超限——这周先把坑记下来，W2 系统化解决。
+- 每周按固定节奏：周一至周三做项目 → 周四写文章 → 周五发布 + 收集反馈 → 周末查漏 + 下周准备。
+- 每周末在下方「进度日志」追加一行，勾选交付物；勾不满就不算闭环。
+- 文章固定模板：**问题 → 方案取舍 → 踩坑 → 核心代码 → 可复用结论**。
+- 写不出文章 = 没真懂，回头补项目，不许硬凑。
 
-## 环境准备（10 分钟）
+## 三岗复用关系
 
-```bash
-cd agent-journey/week01-mini-agent
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-# 编辑 .env，填入任意 OpenAI 兼容 API（DeepSeek / Qwen / OpenAI 均可）
-```
+| 岗位 | 主证据项目 | 加分项 |
+|---|---|---|
+| Agent 开发 | W1 W2 W3 W4 | 内核手写、RAG 全链路、MCP、Skills |
+| Agent 评测 | W5 W6 | 评测集、LLM-as-Judge、CI 回归、质量看板 |
+| FDE 前沿部署 | W7 + W3 + W4 | 需求拆解、私有化部署、ROI 量化、大型项目背景 |
 
-## 目录结构
+共用底座：工具调用 · RAG 全链路 · 工程化部署 · 可观测。
 
-```
-week01-mini-agent/
-├── README.md            # 本文件
-├── requirements.txt
-├── .env.example
-├── src/
-│   ├── llm.py            # ✅ 已实现：统一 LLM 客户端（OpenAI 兼容协议）
-│   ├── tools.py          # ✅ 已实现：工具注册表 + 3 个示例工具
-│   ├── agent.py          # 🔧 你来写：ReAct 主循环（TODO）
-│   └── cli.py            # 🔧 你来写：命令行入口（TODO）
-└── tests/
-    └── test_tools.py     # ✅ 已实现：工具层单测，先跑通它建立信心
-```
+## 8 周总表
 
-## 三天动手节奏
+| 周 | 项目 | 核心技术点 | 闭环交付物（全部完成才打勾） | 公众号文章 | 主投岗位 |
+|---|---|---|---|---|---|
+| W1 | Mini-Agent 内核 | LLM API、消息协议、Function Calling、ReAct 循环、流式输出 | [x] agent.py 手写 ReAct 循环 [x] 单元测试 [x] CLI 跑通 3 步工具链 [ ] `v0.1` tag | 《为什么我不用框架，从零写了个 ReAct Agent》 | 开发 |
+| W2 | RAG 知识库 | 解析、Chunking、Embedding、混合检索、Rerank、引用溯源 | [ ] 可问答知识库 [ ] 检索对比报告 | 《RAG 全链路：从切片到重排》 | 开发 / FDE |
+| W3 | 工具与 MCP | MCP Server/Client、stdio/SSE、三级权限门、沙箱 | [ ] 自研 MCP Server [ ] 权限门实现 | 《确定性判定用代码，生成式输出用 LLM》 | 开发 / FDE |
+| W4 | 测试用例生成 Agent | 编排框架、Workflows、上下文工程、Skills、结构化输出 | [ ] 应用上线 [ ] 3 分钟 demo | 《把四年测试经验塞进一个 Agent》 | 开发 / FDE |
+| W5 | 评测集与判分器 | 评测维度、黄金集、难度分层、规则+LLM-as-Judge、一致性校准 | [ ] 100 条评测集 [ ] 判分器 [ ] 首份报告 | 《如何设计一套刷不了分的评测集》 | 评测 |
+| W6 | 评测平台化 | 并发、环境隔离、可复现、CI 回归、质量看板、Bad Case 归因 | [ ] GitHub Actions [ ] 看板 [ ] 回归报告 | 《从评测脚本到质量门禁》 | 评测 / FDE |
+| W7 | FDE 式端到端交付 | 需求调研→MVP、Docker 私有化、可观测、培训、ROI 量化 | [ ] 完整交付包（需求+方案+部署+ROI） | 《一次 FDE 式交付复盘》 | FDE |
+| W8 | 体系收口 | 8 篇串联、三版简历、作品集主页、面试题库 | [ ] 知识体系地图 [ ] 3 版简历 [ ] 首批投递 | 《我的 Agent 技术栈地图（附 8 个项目源码）》 | 三岗 |
 
-**Day 1（周一）｜跑通已知部分**
-1. 完成环境准备，`cp .env.example .env` 并填 API Key。
-2. `pytest tests/ -v` — 确认工具层测试全绿。
-3. 阅读 `src/llm.py` 和 `src/tools.py`，在纸上画出一次工具调用的完整消息序列。
+## 进度日志（每周末追加一行）
 
-**Day 2（周二）｜手写 ReAct 循环（核心）**
-1. 打开 `src/agent.py`，按 TODO 逐段实现。提示：
-   - 维护 `messages` 列表，首条是 system prompt。
-   - 调 `llm.chat(messages, tools=...)`，拿到 `response`。
-   - 若 `response.tool_calls` 非空：遍历每个调用，`dispatch(name, args)`，把结果以 `role="tool"`、`tool_call_id` 回填。
-   - 若为空：把 `response.content` 作为最终答案返回。
-   - 加 `max_steps` 防止死循环。
-2. 手动用 Python 跑 3 步链式任务，例如："读 README.md，算出其中所有两位数的和，再把结果写入 result.txt"。
+| 周 | 完成日期 | 状态 | 交付物链接 / tag | 文章链接 | 本周最大踩坑 | 下周调整 |
+|---|---|---|---|---|---|---|
+| W1 | 2026-12-06 | 代码全部完成（循环+单测+真实 API+CLI） | 待打 v0.1 | 待写 | 待补充 | 打 v0.1 tag + 写第一篇文章 |
+| W2 | | 未开始 | | | | |
+| W3 | | 未开始 | | | | |
+| W4 | | 未开始 | | | | |
+| W5 | | 未开始 | | | | |
+| W6 | | 未开始 | | | | |
+| W7 | | 未开始 | | | | |
+| W8 | | 未开始 | | | | |
 
-**Day 3（周三）｜CLI + 测试 + 打 tag**
-1. 实现 `src/cli.py`，支持 `python -m src.cli "你的问题"`。
-2. 为 `agent.py` 写至少 3 个单测（可用 mock 的 LLM 返回，避免烧 token）。
-3. `git init && git add . && git commit -m "mini-agent v0.1" && git tag v0.1`
+## 关键节点提醒
 
-**Day 4（周四）｜写文章** — 按 `docs/article-outline.md` 的结构写。
+- **W4 末开始试投**（5 家练手），W6 正式投递。招聘周期 4–8 周，不要等做完再投。
+- 空档期话术：不辩解，用公众号和 8 个公开项目证明持续输出与技术在线。
+- 三版简历复用同批项目，只换叙事重心：开发看 W1–W4，评测看 W5–W6，FDE 看 W7 + 交付背景。
+- 每篇文章最多花半天；写不出来说明项目没做透。
 
-**Day 5（周五）｜发布 + 收集反馈**，发到公众号/朋友圈/技术群，记录被问到的问题。
+## 目录
 
-**周末｜查漏 + 为 W2（RAG）做准备**：把本周踩的坑列进文章，思考"如果工具结果很大，上下文怎么办"——这是 W2 的入口。
-
-## 验收清单（DoD）
-
-- [ ] `pytest tests/ -v` 全绿
-- [ ] CLI 能跑通至少 3 步连续工具调用
-- [ ] 有 git tag `v0.1`
-- [ ] 文章草稿完成并发布
-- [ ] 能对着代码讲清每一条消息为什么存在
-
-## 本周禁用
-
-- 禁止使用 LangChain / LangGraph / OpenAI Agents SDK 等任何框架。
-- 禁止让 AI 直接生成 `agent.py` 的核心循环（可以问思路，但代码自己敲）。
-
-这是你后面 7 周所有项目的地基，慢就是快。
+- `week01-mini-agent/` — W1 项目骨架与写作大纲
+- 后续每周新建 `week0N-xxx/`
